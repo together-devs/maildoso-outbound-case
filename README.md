@@ -1,6 +1,6 @@
 # Maildoso case study — Outbound pilot: security-questionnaire automation
 
-**Data files:** [`target_accounts.csv`](target_accounts.csv) (17 accounts) · [`target_contacts.csv`](target_contacts.csv) (5 accounts, 4 confirmed contacts) · [`soc2_verified.csv`](soc2_verified.csv), [`soc2_verified_additions.csv`](soc2_verified_additions.csv), [`soc2_verified_additions2.csv`](soc2_verified_additions2.csv) (script output) · [`verify_soc2.py`](verify_soc2.py) (prototype) · [`candidates.csv`](candidates.csv) (original input)
+**Data files:** [`target_accounts.csv`](target_accounts.csv) (17 accounts) · [`target_contacts.csv`](target_contacts.csv) (top-5 contacts + additional) · [`soc2_verified.csv`](soc2_verified.csv), [`soc2_verified_additions.csv`](soc2_verified_additions.csv), [`soc2_verified_additions2.csv`](soc2_verified_additions2.csv) (script output) · [`verify_soc2.py`](verify_soc2.py) (prototype) · [`candidates.csv`](candidates.csv) (original input)
 **Time spent:** see "Submission checklist" at the end. **Unfinished items are marked UNFINISHED.**
 
 ---
@@ -51,9 +51,9 @@ Full table with all required fields: [`target_accounts.csv`](target_accounts.csv
 | 1 | P1 | SavvyMoney | Dublin, CA | 100 | trust.savvymoney.com | 1,600+ FIs supported (Oct 2026) |
 | 2 | P1 | Ncontracts | Brentwood, TN | 316 | trust.ncontracts.com | Launched Nquiry AI compliance agent (May 2026) |
 | 3 | P1 | Baker Hill | Carmel, IN | 198 | bakerhill.com/compliance | 2026 bank wins (Arvest, Beacon Bank); ISO 42001 |
-| 4 | P1 | Eltropy | Milpitas, CA | 223 | eltropy.com/press/soc-2 (**2020**) | Hiring Director of Information & Data Security (\~Jun 2026) |
-| 5 | P1 | interface.ai | CA | 154 | trust.interface.ai | Hiring Director, Security & Privacy Eng.; Nexus launch (Apr 2026) |
-| 6 | P2 | Hummingbird | San Francisco | 138 | trust.hummingbird.co | AI Research & Review Agents (Jun 2026) |
+| 4 | P1 | interface.ai | CA | 154 | trust.interface.ai | Hiring Director, Security & Privacy Eng.; Nexus launch (Apr 2026) |
+| 5 | P1 | Hummingbird | San Francisco | 138 | trust.hummingbird.co | AI Research & Review Agents (Jun 2026) |
+| 6 | P2 | Eltropy | Milpitas, CA | 223 | eltropy.com/press/soc-2 (**2020**) | Hiring Director of Information & Data Security (\~Jun 2026) |
 | 7 | P2 | DefenseStorm | Alpharetta, GA | 104 | defensestorm.com (**2019**) | New CISO appointed |
 | 8 | P2 | Posh | Boston | 146 | security.posh.ai | 125+ FI clients (Mar 2026) |
 | 9 | P2 | Tyfone | Portland, OR | 260 | tyfone.com/security | 5+ CU wins in 2026; ATTUNE acquisition |
@@ -68,6 +68,8 @@ Full table with all required fields: [`target_accounts.csv`](target_accounts.csv
 
 **How priority was set:** P1 = large FI customer base **and** a 2026 timing signal (AI launch, security hire, new bank logos). P2 = fits, but one signal is weaker (fintech-heavy mix, near the 500 cap, stale evidence). P3 = at the size floor, a parent-company question, or weak segment fit.
 
+**Re-rank:** Eltropy moved to P2 because its SOC 2 statement is from 2020 (our >24-month rule = "fit, re-confirm"); Hummingbird promoted to P1 over DefenseStorm because its signal is current (AI agents launch, Jun 2026) while DefenseStorm's SOC 2 statement (2019) fails the same rule.
+
 **Assumptions vs unknowns (also per row in the CSV)**
 - *Assumption:* the number of FI customers correlates with questionnaire volume. Not measured; validate on discovery calls.
 - *Unknown:* LinkedIn data comes from **public, undated snapshots** (search index), not a live logged-in check. Several counts are visibly stale. Declared as such; live re-check is step 6 of the workflow.
@@ -75,21 +77,21 @@ Full table with all required fields: [`target_accounts.csv`](target_accounts.csv
 
 ---
 
-## 03 · Contact selection (top 5 accounts with a named owner)
+## 03 · Contact selection (top 5 accounts)
 
-| Company | Name | Title | Source | Why this person |
-|---|---|---|---|---|
-| SavvyMoney | Michael York | VP, Information Security & DevOps | linkedin.com/in/michaelyork06 · SavvyMoney press release (Aug 2024) | Owns the certifications and the trust center, so owns the answers |
-| Ncontracts | Clay Carter | CISO | linkedin.com/in/donaldclaycarter | CISO at a vendor to 4,000+ FIs |
-| Baker Hill | — (vacant/changed) | CISO role owner unknown | — | The previously listed CISO has left (live check). Re-check; no replacement guessed |
-| Hummingbird | Ryan Gerard | Engineer & Acting CISO (co-founder) | linkedin.com/in/ryangerard | Small team, so likely answers questionnaires himself |
-| DefenseStorm | William Wetherill | CISO | linkedin.com/in/williamwetherill | CISO at a security vendor to banks |
+| Company | Name | Title | Source | Why this person | Live check |
+|---|---|---|---|---|---|
+| SavvyMoney | Michael York | VP, Information Security & DevOps | linkedin.com/in/michaelyork06 · SavvyMoney press release (Aug 2024) | Owns the certifications and the trust center, so owns the answers | CONFIRMED 2026-12-09 |
+| Ncontracts | Clay Carter | CISO | linkedin.com/in/donaldclaycarter | CISO at a vendor to 4,000+ FIs | CONFIRMED 2026-12-09 |
+| Baker Hill | Tyler Claypool | VP, Information Technology | bakerhill.com/leadership/tyler-claypool (LinkedIn URL not found in search) | CISO seat vacant (live check). Per the ICP rule, the interim owner is the exec over security: his official bio says he leads IT strategy, cloud operations and cybersecurity initiatives | PENDING |
+| interface.ai | Bruce Kim | Co-founder & CTO | Dealroom company profile; interface.ai job postings (2026) naming him CTO/co-founder (LinkedIn URL not found in search) | No security leader yet; the Director, Security & Privacy role reports to a VP Engineering who is also being hired, so the CTO is the current owner | PENDING (a CTO posting on interface.ai's Greenhouse also exists: confirm he still holds the role) |
+| Hummingbird | Ryan Gerard | Engineer & Acting CISO (co-founder) | linkedin.com/in/ryangerard | Acting CISO in a small team, so likely answers questionnaires himself | CONFIRMED 2026-12-09 |
 
-**Live LinkedIn check (2026-12-09):** 4 of 5 CONFIRMED with current employer and title (York, Carter, Gerard, Wetherill). Baker Hill's contact is no longer at the company, so he was removed and that slot is marked vacant. Status and date are recorded per row in `target_contacts.csv`. Work emails were not collected (optional in the brief).
+**Additional contacts (outside the top 5):**
+- DefenseStorm: William Wetherill, CISO (linkedin.com/in/williamwetherill), CONFIRMED 2026-12-09.
+- Eltropy: no named security owner; Director of Information & Data Security being hired. Re-check monthly; the new hire's first 90 days is the best moment to reach out.
 
-Live check caught 1 of 5 contacts stale (20%) — exactly why step 6 of the workflow is a live check before any send.
-
-**Note on Eltropy and interface.ai (P1 without a contact):** both are hiring their security leader. I did not guess a substitute. Re-check monthly; the new hire's first 90 days is the best moment to reach out.
+**Live LinkedIn check (2026-12-09):** of the 5 contacts first selected, 4 were CONFIRMED with current employer and title (York, Carter, Gerard, Wetherill). Baker Hill's CISO had left the company, so he was removed. Live check caught 1 of 5 contacts stale (20%) — exactly why step 6 of the workflow is a live check before any send. Status and date are recorded per row in `target_contacts.csv`. Work emails were not collected (optional in the brief).
 
 ---
 
@@ -269,5 +271,5 @@ If someone else on your team handles these, could you point me to them?
 - [x] Working prototype (stage 2) with measured runtime and cost, plus estimated cost to 1,000
 - [x] Email + follow-up + personalisation for one account
 - [x] One-page memo
-- [ ] Publish as a view-only link (Notion or Google Doc + Sheet), test in incognito, submit via the form
+- [x] Published as public GitHub repo (view-only, no login)
 - **Actual time spent:** \~3.5 h on 2026-12-09 (13:15–17:20 -03, interleaved with other work), AI-assisted with Claude Code; segment, rules and priorities decided and reviewed by me.
