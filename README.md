@@ -85,14 +85,14 @@ Full table with all required fields: [`target_accounts.csv`](target_accounts.csv
 | Ncontracts | Clay Carter | CISO | linkedin.com/in/donaldclaycarter | CISO at a vendor to 4,000+ FIs | CONFIRMED 2026-12-09 |
 | Baker Hill | Tyler Claypool | VP, Information Technology | linkedin.com/in/taclaypool · bakerhill.com/leadership/tyler-claypool | CISO seat vacant. Per the ICP rule, the interim owner is the exec over security: his official bio says he leads IT strategy, cloud operations and cybersecurity initiatives | CONFIRMED 2026-12-09 |
 | Hummingbird | Ryan Gerard | Engineer & Acting CISO (co-founder) | linkedin.com/in/ryangerard | Acting CISO in a small team, so likely answers questionnaires himself | CONFIRMED 2026-12-09 |
-| Posh | Matt McEachern | Co-founder & CTO | linkedin.com/in/mattmceachern · posh.ai/team/matt-mceachern | No CISO or Head of Security found (Posh is hiring a Security Administrator). Per the ICP rule, the CTO owns the trust center (security.posh.ai) until a security lead exists | PENDING |
+| Posh | Matt McEachern | Co-founder & CTO | linkedin.com/in/mattmceachern · posh.ai/team/matt-mceachern | No CISO or Head of Security found (Posh is hiring a Security Administrator). Per the ICP rule, the CTO owns the trust center (security.posh.ai) until a security lead exists | CONFIRMED 2026-12-09 |
 
 **Additional contacts (outside the top 5):**
 - DefenseStorm: William Wetherill, CISO (linkedin.com/in/williamwetherill), CONFIRMED 2026-12-09.
 - interface.ai: no identifiable security owner today. The CTO named in public sources is no longer in the role (live check), and the CTO and security lead are both being hired. No contact guessed; re-check when the hires are announced.
 - Eltropy: no named security owner; Director of Information & Data Security being hired. Re-check monthly; the new hire's first 90 days is the best moment to reach out.
 
-**Live LinkedIn check (2026-12-09):** 7 contacts checked, 5 CONFIRMED with current employer and title (York, Carter, Claypool, Gerard, Wetherill) and 2 stale: Baker Hill's CISO had left the company, and interface.ai's CTO is no longer in the role. Both were removed. Live check caught 2 of 7 contacts stale (29%) — exactly why step 6 of the workflow is a live check before any send. Status and date are recorded per row in `target_contacts.csv`. Work emails were not collected (optional in the brief).
+**Live LinkedIn check (2026-12-09):** 8 contacts checked, 6 CONFIRMED with current employer and title (York, Carter, Claypool, Gerard, McEachern, Wetherill) and 2 stale: Baker Hill's CISO had left the company, and interface.ai's CTO is no longer in the role. Both were removed. Live check caught 2 of 8 contacts stale (25%) — exactly why step 6 of the workflow is a live check before any send. Status and date are recorded per row in `target_contacts.csv`. Work emails were not collected (optional in the brief).
 
 ---
 
@@ -268,7 +268,7 @@ If someone else on your team handles these, could you point me to them?
 - [x] 17 accounts (target 15–20) with HQ/size, SOC 2 Type II link + excerpt + verification date, prioritisation fact + source, priority + rationale, assumptions and unknowns
 - [ ] **UNFINISHED:** prioritisation facts for Glia, Quavo and Akoya
 - [x] Contacts for the top 5 accounts with LinkedIn source and rationale
-- [x] Live LinkedIn verification (2026-12-09): 7 checked, 5 confirmed, 2 stale and removed; Posh contact PENDING live check
+- [x] Live LinkedIn verification (2026-12-09): 8 checked, 6 confirmed (all 5 top-5 contacts), 2 stale and removed
 - [x] Working prototype (stage 2) with measured runtime and cost, plus estimated cost to 1,000
 - [x] Email + follow-up + personalisation for one account
 - [x] One-page memo
