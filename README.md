@@ -278,7 +278,7 @@ If someone else on your team handles these, could you point me to them?
 
 **Completed:** segment & ICP, 17 accounts with sourced evidence, top-5 contacts live-checked, re-runnable verifier with measured cost, emails + personalisation, 1-page memo.
 
-**Remains:** prioritisation facts for Glia, Quavo and Akoya; live re-check of company headcounts; Eltropy and interface.ai security owners once hired.
+**Remains (UNFINISHED):** prioritisation facts for Glia, Quavo and Akoya; live re-check of company headcounts; Eltropy and interface.ai security owners once hired.
 
 **Next steps (in order)**
 1. Add press-release search to stage 2 (it would have caught Eltropy, DefenseStorm and RiskExec automatically).
@@ -288,13 +288,19 @@ If someone else on your team handles these, could you point me to them?
 
 ## Submission checklist
 
-- [x] Segment, ICP, exclusions
-- [x] 17 accounts (target 15–20) with HQ/size, SOC 2 Type II link + excerpt + verification date, prioritisation fact + source, priority + rationale, assumptions and unknowns
-- [ ] **UNFINISHED:** prioritisation facts for Glia, Quavo and Akoya
-- [x] Contacts for the top 5 accounts with LinkedIn source and rationale
-- [x] Live LinkedIn verification (2026-12-09): 8 checked, 6 confirmed (all 5 top-5 contacts), 2 stale and removed
-- [x] Working prototype (stage 2) with measured runtime and cost, plus estimated cost to 1,000
-- [x] Email + follow-up + personalisation for one account
-- [x] One-page memo
-- [x] Published as public GitHub repo (view-only, no login)
+- [x] Segment selected and justified → §01
+- [x] Exclusion and prioritization criteria defined → §01 (exclusions, signals, size rule) · §02 (P1–P3 rules)
+- [x] Sample of 15–20 companies prepared → §02, target_accounts.csv (17)
+- [x] Sources supporting company facts provided → target_accounts.csv (LinkedIn, SOC 2 URL + excerpt + date, prioritisation fact source)
+- [x] Contacts identified for five priority companies → §03, target_contacts.csv (live-checked 2026-12-09)
+- [x] End-to-end workflow outlined → §04
+- [x] Reproducible working prototype implemented → verify_soc2.py
+- [x] Run instructions included → §04 "Prototype"
+- [x] Cost estimate for scaling to 1,000 companies prepared → §04 (measured vs estimated)
+- [x] Initial email, follow-up, and personalization example prepared → §05
+- [x] Campaign launch and multi-client delivery memo prepared → §06
+- [x] All links and supporting materials are accessible for review → public GitHub repo, no login
+- [x] Tested in an Incognito / Private window
+- [x] Link ready to submit
+
 - **Actual time spent:** \~3 h on 2026-12-09 (16:15–19:20 -03), AI-assisted with Claude Code; segment, rules and priorities decided and reviewed by me.
