@@ -1,3 +1,5 @@
+> **Note:** this submission includes names and public LinkedIn profiles of real people (5 contacts). It is published only for this review and will be deleted afterwards — please let me know once the review is done.
+
 # Maildoso case study — Outbound pilot: security-questionnaire automation
 
 > **TL;DR**
@@ -6,7 +8,7 @@
 > - **Prototype:** re-runnable SOC 2 Type II verifier: 54% auto-verified, $0, \~10 s/company.
 > - **Messaging & memo:** initial email + follow-up with sourced personalisation; 1-page memo on launch and multi-client delivery.
 
-**Maildoso templates (filled):** [`Candidate_Submission.docx`](Candidate_Submission.docx) (the six sections in their template) · **Submission document (Google Doc, view-only):** https://docs.google.com/document/d/1F_iY3-vcWgkc_yDYlIUL_T5hyINh1CMJderqUzu6RnQ/view · [`Target_Accounts.xlsx`](Target_Accounts.xlsx) · [`Target_Contacts.xlsx`](Target_Contacts.xlsx) — browser-viewable CSV exports: [`Target_Accounts_export.csv`](Target_Accounts_export.csv) · [`Target_Contacts_export.csv`](Target_Contacts_export.csv)
+**Maildoso templates (filled):** [`Candidate_Submission.docx`](Candidate_Submission.docx) (the six sections in their template) · **Submission document (Google Doc, view-only):** https://docs.google.com/document/d/1on6Hj5e5x24cuiVXPJln7Gahh8LnI_dW_ZCRQwVeHrM/view · [`Target_Accounts.xlsx`](Target_Accounts.xlsx) · [`Target_Contacts.xlsx`](Target_Contacts.xlsx) — browser-viewable CSV exports: [`Target_Accounts_export.csv`](Target_Accounts_export.csv) · [`Target_Contacts_export.csv`](Target_Contacts_export.csv)
 
 **Working data files:** [`target_accounts.csv`](target_accounts.csv) (17 accounts) · [`target_contacts.csv`](target_contacts.csv) (top-5 contacts + additional) · [`soc2_verified.csv`](soc2_verified.csv), [`soc2_verified_additions.csv`](soc2_verified_additions.csv), [`soc2_verified_additions2.csv`](soc2_verified_additions2.csv) (script output) · [`verify_soc2.py`](verify_soc2.py) (prototype) · [`candidates.csv`](candidates.csv) (original input)
 **Time spent:** see "Submission checklist" at the end. **Unfinished items are marked UNFINISHED.**
