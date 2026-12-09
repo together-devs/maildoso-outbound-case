@@ -6,12 +6,14 @@
 > - **Prototype:** re-runnable SOC 2 Type II verifier: 54% auto-verified, $0, \~10 s/company.
 > - **Messaging & memo:** initial email + follow-up with sourced personalisation; 1-page memo on launch and multi-client delivery.
 
-**Data files:** [`target_accounts.csv`](target_accounts.csv) (17 accounts) · [`target_contacts.csv`](target_contacts.csv) (top-5 contacts + additional) · [`soc2_verified.csv`](soc2_verified.csv), [`soc2_verified_additions.csv`](soc2_verified_additions.csv), [`soc2_verified_additions2.csv`](soc2_verified_additions2.csv) (script output) · [`verify_soc2.py`](verify_soc2.py) (prototype) · [`candidates.csv`](candidates.csv) (original input)
+**Maildoso templates (filled, their column order):** [`Target_Accounts.xlsx`](Target_Accounts.xlsx) · [`Target_Contacts.xlsx`](Target_Contacts.xlsx) — browser-viewable CSV exports: [`Target_Accounts_export.csv`](Target_Accounts_export.csv) · [`Target_Contacts_export.csv`](Target_Contacts_export.csv)
+
+**Working data files:** [`target_accounts.csv`](target_accounts.csv) (17 accounts) · [`target_contacts.csv`](target_contacts.csv) (top-5 contacts + additional) · [`soc2_verified.csv`](soc2_verified.csv), [`soc2_verified_additions.csv`](soc2_verified_additions.csv), [`soc2_verified_additions2.csv`](soc2_verified_additions2.csv) (script output) · [`verify_soc2.py`](verify_soc2.py) (prototype) · [`candidates.csv`](candidates.csv) (original input)
 **Time spent:** see "Submission checklist" at the end. **Unfinished items are marked UNFINISHED.**
 
 ---
 
-## 01 · Segment selection & ICP
+## 01. Segment Selection & ICP
 
 **Segment:** US B2B SaaS (50–500 employees, SOC 2 Type II publicly stated) **whose customers are community banks and credit unions** — digital banking, lending, fraud/AML, compliance and CX vendors to financial institutions (FIs).
 
@@ -48,7 +50,7 @@
 
 ---
 
-## 02 · Target accounts (17)
+## 02. Target Accounts
 
 Full table with all required fields: [`target_accounts.csv`](target_accounts.csv).
 
@@ -83,7 +85,7 @@ Full table with all required fields: [`target_accounts.csv`](target_accounts.csv
 
 ---
 
-## 03 · Contact selection (top 5 accounts)
+## 03. Contact Selection
 
 | Company | Name | Title | Source | Why this person | Live check |
 |---|---|---|---|---|---|
@@ -102,7 +104,7 @@ Full table with all required fields: [`target_accounts.csv`](target_accounts.csv
 
 ---
 
-## 04 · Workflow & working prototype
+## 04. Workflow & Working Prototype
 
 ### End-to-end workflow (discovery → campaign-ready record)
 
@@ -160,7 +162,7 @@ The dominant cost is human QA, not tooling. The next things to automate are the 
 
 ---
 
-## 05 · Outbound messaging
+## 05. Outbound Messaging
 
 **Connection logic.** The recipient owns the security answers (CISO / VP InfoSec). The verified fact shows their review load is real (FI customer count, a new AI product, new bank logos). The pilot lets them test the product on exactly that load, using one questionnaire they have already answered, with no commitment.
 
@@ -212,7 +214,7 @@ If someone else on your team handles these, could you point me to them?
 
 ---
 
-## 06 · Campaign launch & multi-client delivery (memo, 1 page)
+## 06. Campaign Launch & Multi-Client Delivery
 
 **First hypothesis.** SaaS vendors to community banks and CUs reply and book pilot meetings at a higher rate than generic US SaaS, because FI due diligence makes questionnaires frequent and repetitive. Test it against a control cell of 100 generic US SaaS accounts with SOC 2 Type II, same offer, same copy.
 
