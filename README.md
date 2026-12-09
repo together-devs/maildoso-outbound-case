@@ -6,7 +6,7 @@
 > - **Prototype:** re-runnable SOC 2 Type II verifier: 54% auto-verified, $0, \~10 s/company.
 > - **Messaging & memo:** initial email + follow-up with sourced personalisation; 1-page memo on launch and multi-client delivery.
 
-**Maildoso templates (filled, their column order):** [`Target_Accounts.xlsx`](Target_Accounts.xlsx) · [`Target_Contacts.xlsx`](Target_Contacts.xlsx) — browser-viewable CSV exports: [`Target_Accounts_export.csv`](Target_Accounts_export.csv) · [`Target_Contacts_export.csv`](Target_Contacts_export.csv)
+**Maildoso templates (filled):** [`Candidate_Submission.docx`](Candidate_Submission.docx) (the six sections in their template) · [`Target_Accounts.xlsx`](Target_Accounts.xlsx) · [`Target_Contacts.xlsx`](Target_Contacts.xlsx) — browser-viewable CSV exports: [`Target_Accounts_export.csv`](Target_Accounts_export.csv) · [`Target_Contacts_export.csv`](Target_Contacts_export.csv)
 
 **Working data files:** [`target_accounts.csv`](target_accounts.csv) (17 accounts) · [`target_contacts.csv`](target_contacts.csv) (top-5 contacts + additional) · [`soc2_verified.csv`](soc2_verified.csv), [`soc2_verified_additions.csv`](soc2_verified_additions.csv), [`soc2_verified_additions2.csv`](soc2_verified_additions2.csv) (script output) · [`verify_soc2.py`](verify_soc2.py) (prototype) · [`candidates.csv`](candidates.csv) (original input)
 **Time spent:** see "Submission checklist" at the end. **Unfinished items are marked UNFINISHED.**
@@ -126,6 +126,7 @@ Full table with all required fields: [`target_accounts.csv`](target_accounts.csv
 - **Output:** CSV `company, domain, status, evidence_url, excerpt, checked_at_utc, pages_tried`.
 - **Statuses:** `VERIFIED_TYPE_II` / `SOC2_TYPE_UNCLEAR` (manual) / `NOT_FOUND` (manual or exclude).
 - **Quality checks:** evidence must sit on a company-owned domain; an excerpt is stored for human review; each row is timestamped.
+- **Manual steps:** press-release search for every UNCLEAR/NOT_FOUND row (caught Unit21, Eltropy, DefenseStorm, RiskExec); read each VERIFIED excerpt; check size/HQ and segment fit; find one prioritisation fact per account; live LinkedIn check of each contact before any send.
 - **v1.1 change (made today):** the regex missed "SOC 2 Type I and Type II" (Unit21), so I added that pattern (the version in this repo is v1.1).
 
 **Known limitations**
