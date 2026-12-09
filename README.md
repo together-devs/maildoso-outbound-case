@@ -1,5 +1,11 @@
 # Maildoso case study — Outbound pilot: security-questionnaire automation
 
+> **TL;DR**
+> - **Segment:** US SaaS vendors (50–500 employees, SOC 2 Type II) selling to community banks and credit unions. Regulated buyers run vendor due diligence, so security questionnaires are frequent and repetitive.
+> - **Accounts & contacts:** 17 verified accounts, prioritised P1–P3; top-5 contacts live-checked on LinkedIn (the check caught 2 of 8 contacts stale).
+> - **Prototype:** re-runnable SOC 2 Type II verifier: 54% auto-verified, $0, \~10 s/company.
+> - **Messaging & memo:** initial email + follow-up with sourced personalisation; 1-page memo on launch and multi-client delivery.
+
 **Data files:** [`target_accounts.csv`](target_accounts.csv) (17 accounts) · [`target_contacts.csv`](target_contacts.csv) (top-5 contacts + additional) · [`soc2_verified.csv`](soc2_verified.csv), [`soc2_verified_additions.csv`](soc2_verified_additions.csv), [`soc2_verified_additions2.csv`](soc2_verified_additions2.csv) (script output) · [`verify_soc2.py`](verify_soc2.py) (prototype) · [`candidates.csv`](candidates.csv) (original input)
 **Time spent:** see "Submission checklist" at the end. **Unfinished items are marked UNFINISHED.**
 
@@ -262,6 +268,24 @@ If someone else on your team handles these, could you point me to them?
 
 ---
 
+## Trade-offs, what remains and next steps
+
+**Trade-offs made within the 4 h**
+- Implemented one stage well (SOC 2 fit verification, the biggest data-quality risk) instead of a shallow end-to-end pipeline.
+- Company size comes from public LinkedIn snapshots; the live check was reserved for contacts, where staleness hurts most.
+- Work emails not collected (optional in the brief).
+- Skipped Notion for a public repo: faster, and it shows the code.
+
+**Completed:** segment & ICP, 17 accounts with sourced evidence, top-5 contacts live-checked, re-runnable verifier with measured cost, emails + personalisation, 1-page memo.
+
+**Remains:** prioritisation facts for Glia, Quavo and Akoya; live re-check of company headcounts; Eltropy and interface.ai security owners once hired.
+
+**Next steps (in order)**
+1. Add press-release search to stage 2 (it would have caught Eltropy, DefenseStorm and RiskExec automatically).
+2. Automate the headcount check.
+3. Find and verify work emails for the top 5.
+4. Launch the test cell vs control as described in the memo.
+
 ## Submission checklist
 
 - [x] Segment, ICP, exclusions
@@ -273,4 +297,4 @@ If someone else on your team handles these, could you point me to them?
 - [x] Email + follow-up + personalisation for one account
 - [x] One-page memo
 - [x] Published as public GitHub repo (view-only, no login)
-- **Actual time spent:** \~3.5 h on 2026-12-09 (13:15–17:20 -03, interleaved with other work), AI-assisted with Claude Code; segment, rules and priorities decided and reviewed by me.
+- **Actual time spent:** \~3 h on 2026-12-09 (16:15–19:20 -03), AI-assisted with Claude Code; segment, rules and priorities decided and reviewed by me.
