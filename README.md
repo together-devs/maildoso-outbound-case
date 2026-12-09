@@ -1,0 +1,271 @@
+# Maildoso case study — Outbound pilot: security-questionnaire automation
+
+**Data files:** [`target_accounts.csv`](target_accounts.csv) (17 accounts) · [`target_contacts.csv`](target_contacts.csv) (5 contacts) · [`soc2_verified.csv`](soc2_verified.csv), [`soc2_verified_additions.csv`](soc2_verified_additions.csv), [`soc2_verified_additions2.csv`](soc2_verified_additions2.csv) (script output) · [`verify_soc2.py`](verify_soc2.py) (prototype) · [`candidates.csv`](candidates.csv) (original input)
+**Time spent:** see "Submission checklist" at the end. **Unfinished items are marked UNFINISHED.**
+
+---
+
+## 01 · Segment selection & ICP
+
+**Segment:** US B2B SaaS (50–500 employees, SOC 2 Type II publicly stated) **whose customers are community banks and credit unions** — digital banking, lending, fraud/AML, compliance and CX vendors to financial institutions (FIs).
+
+**Why this segment first**
+- Their buyers are regulated. Banks and credit unions must run third-party/vendor risk reviews on their tech vendors (US interagency third-party risk guidance; NCUA expectations for CUs). For the vendor, that means a security questionnaire on almost every new deal and often at renewal.
+- They sell to many small institutions, not a few large ones. A vendor with hundreds of FI customers gets many questionnaires, each in a slightly different format. That repetition is what the product automates.
+- A small team carries the load. At 50–500 employees, questionnaires usually fall on one security lead (or a co-founder or engineer when there's no CISO yet). Several accounts are hiring their first security director right now (Eltropy, interface.ai).
+- The offer fits. They already have the inputs the product needs (SOC 2 report, policies, past questionnaires), so a pilot on one past questionnaire costs them little.
+
+**ICP (account):** US HQ · 50–500 employees on LinkedIn · company-owned page stating SOC 2 Type II · sells primarily to banks/CUs · named security/compliance owner.
+**Persona:** CISO / Head of Security / VP Information Security / VP Compliance. Where there's no CISO, the person who signs off on the trust center.
+
+**Prioritisation signals (scored in the table)**
+1. Size of the FI customer base (a proxy for questionnaire volume).
+2. Recent AI product launches. These add AI-governance sections to reviews.
+3. Security leadership change or an open security role. This is a timing signal.
+4. New-logo momentum with banks/CUs in 2026.
+5. A named, reachable security owner.
+
+**Exclusion criteria (applied):**
+
+| Excluded | Reason |
+|---|---|
+| Kadince, Janusea, Digital Align, Chimney, Vouched | Under 50 employees on LinkedIn (Janusea also acquired by Kinective; Chimney acquired by Array) |
+| Fraud.net | 48 employees on LinkedIn (the 51-200 band contradicts the count; rule = employee count) |
+| Unit | Banking-as-a-service. Sells to fintechs, not to community FIs (adjacent segment) |
+| Geear | HubSpot agency (LinkedIn industry: Advertising Services), not SaaS |
+| Apiture | Acquired by CSI (Oct 2025): enterprise parent, different buying process |
+| Narmi, Lumin Digital, Zest AI, Nymbus, Finzly, Kasasa, Trellance, Alogent, Inscribe, Sardine | No company-owned public SOC 2 **Type II** statement found (NOT_FOUND / TYPE_UNCLEAR). Manual review queue, not discarded forever |
+
+**Size rule decision:** LinkedIn shows both a size band and a "View all N employees" count, and they often disagree (Geear: 11-50 band, 71 employees). I used the **employee count**, applied consistently.
+
+**Proposed adjustment to the baseline:** keep it. One addition: treat a SOC 2 statement dated more than 24 months ago (Eltropy 2020, DefenseStorm 2019) as *"fit, re-confirm"* rather than as verified. The brief only requires a public statement; a stale one is still a weak signal.
+
+---
+
+## 02 · Target accounts (17)
+
+Full table with all required fields: [`target_accounts.csv`](target_accounts.csv).
+
+| # | P | Company | HQ | LI emp. | SOC 2 Type II evidence | Prioritisation fact (source in CSV) |
+|---|---|---|---|---|---|---|
+| 1 | P1 | SavvyMoney | Dublin, CA | 100 | trust.savvymoney.com | 1,600+ FIs supported (Oct 2026) |
+| 2 | P1 | Ncontracts | Brentwood, TN | 316 | trust.ncontracts.com | Launched Nquiry AI compliance agent (May 2026) |
+| 3 | P1 | Baker Hill | Carmel, IN | 198 | bakerhill.com/compliance | 2026 bank wins (Arvest, Beacon Bank); ISO 42001 |
+| 4 | P1 | Eltropy | Milpitas, CA | 223 | eltropy.com/press/soc-2 (**2020**) | Hiring Director of Information & Data Security (~Jun 2026) |
+| 5 | P1 | interface.ai | CA | 154 | trust.interface.ai | Hiring Director, Security & Privacy Eng.; Nexus launch (Apr 2026) |
+| 6 | P2 | Hummingbird | San Francisco | 138 | trust.hummingbird.co | AI Research & Review Agents (Jun 2026) |
+| 7 | P2 | DefenseStorm | Alpharetta, GA | 104 | defensestorm.com (**2019**) | New CISO appointed |
+| 8 | P2 | Posh | Boston | 146 | security.posh.ai | 125+ FI clients (Mar 2026) |
+| 9 | P2 | Tyfone | Portland, OR | 260 | tyfone.com/security | 5+ CU wins in 2026; ATTUNE acquisition |
+| 10 | P2 | Alloy | New York | 279–418 | alloy.com/security | 900+ FI & fintech customers (Jul 2026) |
+| 11 | P2 | Unit21 | San Francisco | 124 | unit21.ai/security | New CEO (Apr 2026) |
+| 12 | P2 | Glia | New York | 391 | glia.com/security | UNFINISHED |
+| 13 | P2 | Quavo | Wilmington, DE | 78–88 | quavo.com | UNFINISHED |
+| 14 | P3 | Bankjoy | Royal Oak, MI | 52 | bankjoy.com/security | 85+ client institutions |
+| 15 | P3 | Teslar Software | Springdale, AR | 53 | teslarsoftware.com/security | Expanding past 100 staff |
+| 16 | P3 | Akoya | Boston | 104 | akoya.com/security | UNFINISHED (bank-owned; weaker fit) |
+| 17 | P3 | RiskExec (Asurity) | Washington, DC | 58 (stale) | riskexec.com news (Jan 2026) | Varo Bank customer (2023) |
+
+**How priority was set:** P1 = large FI customer base **and** a 2026 timing signal (AI launch, security hire, new bank logos). P2 = fits, but one signal is weaker (fintech-heavy mix, near the 500 cap, stale evidence). P3 = at the size floor, a parent-company question, or weak segment fit.
+
+**Assumptions vs unknowns (also per row in the CSV)**
+- *Assumption:* the number of FI customers correlates with questionnaire volume. Not measured; validate on discovery calls.
+- *Unknown:* LinkedIn data comes from **public, undated snapshots** (search index), not a live logged-in check. Several counts are visibly stale. Declared as such; live re-check is step 6 of the workflow.
+- *Unknown:* whether Ncontracts now exceeds 500 employees after the Venminder acquisition.
+
+---
+
+## 03 · Contact selection (top 5 with a named owner)
+
+| Company | Name | Title | Source | Why this person |
+|---|---|---|---|---|
+| SavvyMoney | Michael York | VP, Information Security & DevOps | linkedin.com/in/michaelyork06 · SavvyMoney press release (Aug 2024) | Owns the certifications and the trust center, so owns the answers |
+| Ncontracts | Clay Carter | CISO | linkedin.com/in/donaldclaycarter | CISO at a vendor to 4,000+ FIs |
+| Baker Hill | Vance Monical | CISO | linkedin.com/in/vancemonical | CISO; runs SOC 2, ISO 27001 and ISO 42001 |
+| Hummingbird | Ryan Gerard | Engineer & Acting CISO (co-founder) | linkedin.com/in/ryangerard | Small team, so likely answers questionnaires himself |
+| DefenseStorm | William Wetherill | CISO | linkedin.com/in/williamwetherill | CISO at a security vendor to banks |
+
+**Status: all 5 are PENDING a live LinkedIn check (UNFINISHED).** They come from search-indexed profiles, and some are over a year old. Before any send, each must be confirmed live (current employer and title). Work emails were not collected (optional in the brief).
+
+**Note on Eltropy and interface.ai (P1 without a contact):** both are hiring their security leader. I did not guess a substitute. Re-check monthly; the new hire's first 90 days is the best moment to reach out.
+
+---
+
+## 04 · Workflow & working prototype
+
+### End-to-end workflow (discovery → campaign-ready record)
+
+| # | Stage | How | Output / QA gate |
+|---|---|---|---|
+| 1 | **Discovery** | FI-vendor lists: CU/bank core-integration marketplaces, CU league partner directories, fintech conference exhibitor lists, plus data-provider filters (industry + "credit union" keywords) | `company, domain` |
+| 2 | **SOC 2 Type II fit** ← *prototype* | `verify_soc2.py` probes trust-center subdomains and security paths, then extracts an excerpt | status + URL + excerpt + timestamp. **Gate:** VERIFIED goes to step 3; UNCLEAR/NOT_FOUND goes to a 1-minute manual check (press release search) |
+| 3 | **Size & geography** | LinkedIn company page (or provider) → employee count + HQ | Rule = employee count 50–500, US HQ |
+| 4 | **Segment fit** | Does the company sell primarily to banks/CUs? (homepage + customer logos) | Excludes BaaS-to-fintech and agencies |
+| 5 | **Prioritisation fact** | Search the newsroom/press wires for the last 12 months: AI launch, security hire, FI-count claim, new logos | One fact + URL + date; scored P1/P2/P3 |
+| 6 | **Contact** | Persona search (CISO → Head of Security → VP InfoSec → VP Compliance), then **live LinkedIn check** | Name, title, URL, check date |
+| 7 | **Email + verification** | Provider lookup + SMTP verification | Valid / catch-all / invalid; catch-alls held back |
+| 8 | **Campaign-ready record** | Merge, plus a personalization line written from the fact (human-approved) | Row in the sequencer |
+
+### Prototype: stage 2 (SOC 2 Type II verification)
+
+- **Run:** `python3 verify_soc2.py candidates.csv soc2_verified.csv`. Python 3 stdlib only, no API keys, re-runnable.
+- **Input:** CSV `company,domain`.
+- **Output:** CSV `company, domain, status, evidence_url, excerpt, checked_at_utc, pages_tried`.
+- **Statuses:** `VERIFIED_TYPE_II` / `SOC2_TYPE_UNCLEAR` (manual) / `NOT_FOUND` (manual or exclude).
+- **Quality checks:** evidence must sit on a company-owned domain; an excerpt is stored for human review; each row is timestamped.
+- **v1.1 change (made today):** the regex missed "SOC 2 Type I and Type II" (Unit21), so I added that pattern (the version in this repo is v1.1).
+
+**Known limitations**
+- It reads only static HTML. JavaScript-rendered trust centers and pages that block bots (RiskExec returned 403) come back as NOT_FOUND.
+- It doesn't check press releases. Eltropy, DefenseStorm and RiskExec needed a manual check.
+- The match is literal, so it can't judge claims. "SOC 2 Type 1 *to* SOC 2 Type 2" still matches, which is why a human reviews the excerpt.
+- It doesn't check the date of the report, only that the statement exists.
+- It runs one request at a time (polite, but slow).
+
+### Measured (this run, 2026-12-09)
+
+| Run | Companies | Wall time | Per company | VERIFIED by script | API cost |
+|---|---|---|---|---|---|
+| Original candidates | 15 | 123 s | 8.2 s | 10 | $0 |
+| Additions batch 1 | 10 | 152 s | 15.2 s | 3 | $0 |
+| Additions batch 2 | 14 | 112 s | 8.0 s | 8 | $0 |
+| **Total** | **39** | **387 s** | **9.9 s** | **21 (54%)** | **$0** |
+
+The funnel this run measured: 39 candidates went in; 17 qualified after size, geography and segment checks plus manual evidence. That is a **44% yield**.
+
+### Estimated cost to scale to 1,000 qualified accounts (ASSUMPTIONS, not measured)
+
+| Item | Assumption | Estimate |
+|---|---|---|
+| Candidates needed | 1,000 / 44% yield | ~2,300 domains |
+| Stage 2 compute | 2,300 × 10 s ≈ 6.4 h single-threaded; ~1 h with 8 workers | ~$0 (laptop/VPS) |
+| Manual SOC 2 review (UNCLEAR/NOT_FOUND ≈ 46%) | ~1,050 × 1 min | ~18 h |
+| Size/HQ enrichment via data provider | $0.02–0.10 per record (vendor pricing to confirm) | $46–230 |
+| Prioritisation fact (LLM-assisted search + human QA) | ~$0.03 LLM + 2 min human per account | ~$30 + ~33 h |
+| Contact + email + verification | $0.10–0.30 per contact (to confirm) | $100–300 |
+| **Total** | Labour at an assumed $25/h | **~$180–560 in tools + ~51 h of labour (~$1,300)** |
+
+The dominant cost is human QA, not tooling. The next things to automate are the press-release search in stage 2 and the employee count in stage 3.
+
+---
+
+## 05 · Outbound messaging
+
+**Connection logic.** The recipient owns the security answers (CISO / VP InfoSec). The verified fact shows their review load is real (FI customer count, a new AI product, new bank logos). The pilot lets them test the product on exactly that load, using one questionnaire they have already answered, with no commitment.
+
+### Email 1 (template)
+
+**Subject:** bank vendor reviews at {{Company}}
+
+Hi {{FirstName}},
+
+{{Personalization line}}
+
+When a bank or credit union runs vendor due diligence, the security questionnaire usually lands with whoever owns SOC 2, and each one asks the same things in a different format.
+
+We build drafts of those answers from your own approved material: SOC 2 report, policies, past questionnaires. Each answer cites its source, questions that need an SME get flagged, and your team approves everything.
+
+Want to try it on one questionnaire you've already completed? We draft it from scratch and you compare it against what you actually sent.
+
+Open to a 20-minute call to set that up?
+
+{{Sender}}
+
+### Personalised for SavvyMoney (Michael York)
+
+**Subject:** bank vendor reviews at SavvyMoney
+
+Hi Michael,
+
+SavvyMoney now supports more than 1,600 financial institutions, and your trust center covers SOC 2 Type 2, CSA STAR and GLBA. I'd guess bank vendor reviews are a steady part of your team's week.
+
+*(rest as template)*
+
+Every claim is sourced: 1,600+ FIs comes from SavvyMoney's Oct 27, 2026 release; the certifications from trust.savvymoney.com, checked 2026-12-09. "I'd guess" signals inference, not a stated fact.
+
+### Follow-up (day 4)
+
+**Subject:** Re: bank vendor reviews at {{Company}}
+
+Hi {{FirstName}},
+
+The pilot is small on purpose: one questionnaire you already answered, plus the documents you would normally use to answer it.
+
+You get back a draft with a source next to each answer, so the comparison is quick: which answers match what you approved and which still need a person.
+
+If someone else on your team handles these, could you point me to them?
+
+{{Sender}}
+
+**Guardrails followed:** no time-saved numbers, no customer names, no guarantees. Only the capabilities listed in the brief.
+
+---
+
+## 06 · Campaign launch & multi-client delivery (memo, 1 page)
+
+**First hypothesis.** SaaS vendors to community banks and CUs reply and book pilot meetings at a higher rate than generic US SaaS, because FI due diligence makes questionnaires frequent and repetitive. Test it against a control cell of 100 generic US SaaS accounts with SOC 2 Type II, same offer, same copy.
+
+**Ready before launch:**
+- Client sign-off on the claims list and the pilot terms: NDA, which documents are needed, turnaround time.
+- A "qualified meeting" definition agreed in writing.
+- Warmed sending domains (separate from the client's main domain), SPF/DKIM/DMARC set up, and an inbox-placement test.
+- All contacts live-checked.
+- Suppression list: client customers, open opportunities, competitors.
+- Reply-handling playbook and a CRM handoff field map.
+
+**Qualified meeting:**
+- Held, not just booked, with the security/compliance owner (or someone they delegate) at an ICP account.
+- They confirm they answer security questionnaires on a recurring basis (the client sets the minimum volume).
+- They agree to discuss running the pilot on a past questionnaire.
+
+**Outcomes tracked:** delivered, bounce rate, positive reply rate, meetings booked, meetings held, qualified meetings, pilots started. Each is tracked per segment cell, per personalization signal and per persona.
+
+**Replies and handoff:**
+- Replies are classified within 4 business hours: positive, referral, objection, not now, unsubscribe.
+- Positive replies get calendar links on the client's calendar.
+- Referrals are re-sequenced to the referred person.
+- Each handoff is a CRM record plus a short brief: account facts, signal used, reply text, persona.
+- The client confirms acceptance within 24 hours, and disputed meetings are reviewed weekly.
+
+**Continue vs change (after ~300 contacts per cell):**
+- *Continue* if the FI-vendor cell beats control on positive replies and has at least 1 qualified meeting per ~100 contacts (assumption; set with the client).
+- *Change messaging* if opens and deliverability are fine but replies are low.
+- *Change offer* if replies are positive but meetings don't happen ("send me info").
+- *Change segment* if objections cluster around "we use a trust center, we don't get questionnaires."
+
+**Five clients at once**
+- *Reused across clients:* the stage 1–8 pipeline and scripts, QA checklists, sending infrastructure templates, reply taxonomy and handoff format, reporting dashboard.
+- *Tailored per client:* ICP and signals, verification rules (SOC 2 is specific to this client), claims list, copy, and the qualified-meeting definition.
+- *Roles:*
+  - Campaign strategist: 1 per ~5 clients. Owns segment, offer and copy.
+  - Data/research ops: shared. Runs the pipeline and QA.
+  - Deliverability owner: shared.
+  - SDR/reply handler: about 1 per 2–3 clients.
+  - Account lead: client communication.
+- *Cost tracking:* time logged per client per pipeline stage, tool spend tagged by client (enrichment credits, mailboxes, LLM calls). The metric reported is cost per qualified meeting, per client.
+
+**Economics of the outbound service: assumptions to define (the $12K ACV belongs to the client's product, not the service)**
+- Retainer and/or per-meeting fee
+- Contacts per client per month
+- Mailboxes and domains per client, and their monthly cost
+- Enrichment cost per record (measured above for stage 2: $0)
+- Labour hours per stage, per 100 accounts (the estimate above is ~5 h)
+- Loaded hourly rates by role
+- Reply, meeting and qualification rates
+- Client churn and ramp time
+- Strategist and SDR capacity (clients per person)
+
+---
+
+## Submission checklist
+
+- [x] Segment, ICP, exclusions
+- [x] 17 accounts (target 15–20) with HQ/size, SOC 2 Type II link + excerpt + verification date, prioritisation fact + source, priority + rationale, assumptions and unknowns
+- [ ] **UNFINISHED:** prioritisation facts for Glia, Quavo and Akoya; the exact URL of Posh's BusinessWire release
+- [x] 5 contacts with LinkedIn source and rationale
+- [ ] **UNFINISHED:** live LinkedIn verification of the 5 contacts. Next step: confirm employer and title on each profile and record the check date
+- [x] Working prototype (stage 2) with measured runtime and cost, plus estimated cost to 1,000
+- [x] Email + follow-up + personalisation for one account
+- [x] One-page memo
+- [ ] Publish as a view-only link (Notion or Google Doc + Sheet), test in incognito, submit via the form
+- **Actual time spent:** ~3.5 h on 2026-12-09 (13:15–17:20 -03, interleaved with other work), AI-assisted with Claude Code; segment, rules and priorities decided and reviewed by me.
