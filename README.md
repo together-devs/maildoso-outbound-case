@@ -70,7 +70,7 @@ Full table with all required fields: [`target_accounts.csv`](target_accounts.csv
 | 14 | P3 | Bankjoy | Royal Oak, MI | 52 | bankjoy.com/security | 85+ client institutions |
 | 15 | P3 | Teslar Software | Springdale, AR | 53 | teslarsoftware.com/security | Expanding past 100 staff |
 | 16 | P3 | Akoya | Boston | 104 | akoya.com/security | UNFINISHED (bank-owned; weaker fit) |
-| 17 | P3 | RiskExec (Asurity) | Washington, DC | 58 (stale) | riskexec.com news (Jan 2026) | Varo Bank customer (2023) |
+| 17 | P3 | RiskExec (Asurity) | Washington, DC | 58 (stale) | [riskexec.com news release (2026-01-20, A-LIGN)](https://riskexec.com/news/riskexec-reinforces-bank-grade-security-with-soc-2-type-ii-examination/) | Varo Bank customer (2023) |
 
 **How priority was set:** P1 = large FI customer base **and** a 2026 timing signal (AI launch, security hire, new bank logos). P2 = fits, but one signal is weaker (fintech-heavy mix, near the 500 cap, stale evidence). P3 = at the size floor, a parent-company question, or weak segment fit.
 
@@ -284,7 +284,12 @@ If someone else on your team handles these, could you point me to them?
 1. Add press-release search to stage 2 (it would have caught Eltropy, DefenseStorm and RiskExec automatically).
 2. Automate the headcount check.
 3. Find and verify work emails for the top 5.
-4. Launch the test cell vs control as described in the memo.
+4. Harden the verifier (v1.2; v1.1 is kept unchanged because the measured results above come from it):
+   - distinguish BLOCKED (401/403/429) from NOT_FOUND;
+   - store the final URL after redirects as the evidence URL;
+   - also probe the bare domain, not only `www.`;
+   - flag "in progress" / "working towards" language as UNCLEAR.
+5. Launch the test cell vs control as described in the memo.
 
 ## Submission checklist
 
