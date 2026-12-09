@@ -1,6 +1,6 @@
 # Maildoso case study — Outbound pilot: security-questionnaire automation
 
-**Data files:** [`target_accounts.csv`](target_accounts.csv) (17 accounts) · [`target_contacts.csv`](target_contacts.csv) (5 contacts) · [`soc2_verified.csv`](soc2_verified.csv), [`soc2_verified_additions.csv`](soc2_verified_additions.csv), [`soc2_verified_additions2.csv`](soc2_verified_additions2.csv) (script output) · [`verify_soc2.py`](verify_soc2.py) (prototype) · [`candidates.csv`](candidates.csv) (original input)
+**Data files:** [`target_accounts.csv`](target_accounts.csv) (17 accounts) · [`target_contacts.csv`](target_contacts.csv) (5 accounts, 4 confirmed contacts) · [`soc2_verified.csv`](soc2_verified.csv), [`soc2_verified_additions.csv`](soc2_verified_additions.csv), [`soc2_verified_additions2.csv`](soc2_verified_additions2.csv) (script output) · [`verify_soc2.py`](verify_soc2.py) (prototype) · [`candidates.csv`](candidates.csv) (original input)
 **Time spent:** see "Submission checklist" at the end. **Unfinished items are marked UNFINISHED.**
 
 ---
@@ -51,7 +51,7 @@ Full table with all required fields: [`target_accounts.csv`](target_accounts.csv
 | 1 | P1 | SavvyMoney | Dublin, CA | 100 | trust.savvymoney.com | 1,600+ FIs supported (Oct 2026) |
 | 2 | P1 | Ncontracts | Brentwood, TN | 316 | trust.ncontracts.com | Launched Nquiry AI compliance agent (May 2026) |
 | 3 | P1 | Baker Hill | Carmel, IN | 198 | bakerhill.com/compliance | 2026 bank wins (Arvest, Beacon Bank); ISO 42001 |
-| 4 | P1 | Eltropy | Milpitas, CA | 223 | eltropy.com/press/soc-2 (**2020**) | Hiring Director of Information & Data Security (~Jun 2026) |
+| 4 | P1 | Eltropy | Milpitas, CA | 223 | eltropy.com/press/soc-2 (**2020**) | Hiring Director of Information & Data Security (\~Jun 2026) |
 | 5 | P1 | interface.ai | CA | 154 | trust.interface.ai | Hiring Director, Security & Privacy Eng.; Nexus launch (Apr 2026) |
 | 6 | P2 | Hummingbird | San Francisco | 138 | trust.hummingbird.co | AI Research & Review Agents (Jun 2026) |
 | 7 | P2 | DefenseStorm | Alpharetta, GA | 104 | defensestorm.com (**2019**) | New CISO appointed |
@@ -75,17 +75,19 @@ Full table with all required fields: [`target_accounts.csv`](target_accounts.csv
 
 ---
 
-## 03 · Contact selection (top 5 with a named owner)
+## 03 · Contact selection (top 5 accounts with a named owner)
 
 | Company | Name | Title | Source | Why this person |
 |---|---|---|---|---|
 | SavvyMoney | Michael York | VP, Information Security & DevOps | linkedin.com/in/michaelyork06 · SavvyMoney press release (Aug 2024) | Owns the certifications and the trust center, so owns the answers |
 | Ncontracts | Clay Carter | CISO | linkedin.com/in/donaldclaycarter | CISO at a vendor to 4,000+ FIs |
-| Baker Hill | Vance Monical | CISO | linkedin.com/in/vancemonical | CISO; runs SOC 2, ISO 27001 and ISO 42001 |
+| Baker Hill | — (vacant/changed) | CISO role owner unknown | — | The previously listed CISO has left (live check). Re-check; no replacement guessed |
 | Hummingbird | Ryan Gerard | Engineer & Acting CISO (co-founder) | linkedin.com/in/ryangerard | Small team, so likely answers questionnaires himself |
 | DefenseStorm | William Wetherill | CISO | linkedin.com/in/williamwetherill | CISO at a security vendor to banks |
 
-**Status: all 5 are PENDING a live LinkedIn check (UNFINISHED).** They come from search-indexed profiles, and some are over a year old. Before any send, each must be confirmed live (current employer and title). Work emails were not collected (optional in the brief).
+**Live LinkedIn check (2026-12-09):** 4 of 5 CONFIRMED with current employer and title (York, Carter, Gerard, Wetherill). Baker Hill's contact is no longer at the company, so he was removed and that slot is marked vacant. Status and date are recorded per row in `target_contacts.csv`. Work emails were not collected (optional in the brief).
+
+Live check caught 1 of 5 contacts stale (20%) — exactly why step 6 of the workflow is a live check before any send.
 
 **Note on Eltropy and interface.ai (P1 without a contact):** both are hiring their security leader. I did not guess a substitute. Re-check monthly; the new hire's first 90 days is the best moment to reach out.
 
@@ -137,13 +139,13 @@ The funnel this run measured: 39 candidates went in; 17 qualified after size, ge
 
 | Item | Assumption | Estimate |
 |---|---|---|
-| Candidates needed | 1,000 / 44% yield | ~2,300 domains |
-| Stage 2 compute | 2,300 × 10 s ≈ 6.4 h single-threaded; ~1 h with 8 workers | ~$0 (laptop/VPS) |
-| Manual SOC 2 review (UNCLEAR/NOT_FOUND ≈ 46%) | ~1,050 × 1 min | ~18 h |
+| Candidates needed | 1,000 / 44% yield | \~2,300 domains |
+| Stage 2 compute | 2,300 × 10 s ≈ 6.4 h single-threaded; \~1 h with 8 workers | \~$0 (laptop/VPS) |
+| Manual SOC 2 review (UNCLEAR/NOT_FOUND ≈ 46%) | \~1,050 × 1 min | \~18 h |
 | Size/HQ enrichment via data provider | $0.02–0.10 per record (vendor pricing to confirm) | $46–230 |
-| Prioritisation fact (LLM-assisted search + human QA) | ~$0.03 LLM + 2 min human per account | ~$30 + ~33 h |
+| Prioritisation fact (LLM-assisted search + human QA) | \~$0.03 LLM + 2 min human per account | \~$30 + \~33 h |
 | Contact + email + verification | $0.10–0.30 per contact (to confirm) | $100–300 |
-| **Total** | Labour at an assumed $25/h | **~$180–560 in tools + ~51 h of labour (~$1,300)** |
+| **Total** | Labour at an assumed $25/h | **\~$180–560 in tools + \~51 h of labour (\~$1,300)** |
 
 The dominant cost is human QA, not tooling. The next things to automate are the press-release search in stage 2 and the employee count in stage 3.
 
@@ -227,8 +229,8 @@ If someone else on your team handles these, could you point me to them?
 - Each handoff is a CRM record plus a short brief: account facts, signal used, reply text, persona.
 - The client confirms acceptance within 24 hours, and disputed meetings are reviewed weekly.
 
-**Continue vs change (after ~300 contacts per cell):**
-- *Continue* if the FI-vendor cell beats control on positive replies and has at least 1 qualified meeting per ~100 contacts (assumption; set with the client).
+**Continue vs change (after \~300 contacts per cell):**
+- *Continue* if the FI-vendor cell beats control on positive replies and has at least 1 qualified meeting per \~100 contacts (assumption; set with the client).
 - *Change messaging* if opens and deliverability are fine but replies are low.
 - *Change offer* if replies are positive but meetings don't happen ("send me info").
 - *Change segment* if objections cluster around "we use a trust center, we don't get questionnaires."
@@ -237,7 +239,7 @@ If someone else on your team handles these, could you point me to them?
 - *Reused across clients:* the stage 1–8 pipeline and scripts, QA checklists, sending infrastructure templates, reply taxonomy and handoff format, reporting dashboard.
 - *Tailored per client:* ICP and signals, verification rules (SOC 2 is specific to this client), claims list, copy, and the qualified-meeting definition.
 - *Roles:*
-  - Campaign strategist: 1 per ~5 clients. Owns segment, offer and copy.
+  - Campaign strategist: 1 per \~5 clients. Owns segment, offer and copy.
   - Data/research ops: shared. Runs the pipeline and QA.
   - Deliverability owner: shared.
   - SDR/reply handler: about 1 per 2–3 clients.
@@ -249,7 +251,7 @@ If someone else on your team handles these, could you point me to them?
 - Contacts per client per month
 - Mailboxes and domains per client, and their monthly cost
 - Enrichment cost per record (measured above for stage 2: $0)
-- Labour hours per stage, per 100 accounts (the estimate above is ~5 h)
+- Labour hours per stage, per 100 accounts (the estimate above is \~5 h)
 - Loaded hourly rates by role
 - Reply, meeting and qualification rates
 - Client churn and ramp time
@@ -262,10 +264,10 @@ If someone else on your team handles these, could you point me to them?
 - [x] Segment, ICP, exclusions
 - [x] 17 accounts (target 15–20) with HQ/size, SOC 2 Type II link + excerpt + verification date, prioritisation fact + source, priority + rationale, assumptions and unknowns
 - [ ] **UNFINISHED:** prioritisation facts for Glia, Quavo and Akoya; the exact URL of Posh's BusinessWire release
-- [x] 5 contacts with LinkedIn source and rationale
-- [ ] **UNFINISHED:** live LinkedIn verification of the 5 contacts. Next step: confirm employer and title on each profile and record the check date
+- [x] Contacts for the top 5 accounts with LinkedIn source and rationale
+- [x] Live LinkedIn verification of the 5 contacts (2026-12-09): 4/5 confirmed, 1 stale and removed (Baker Hill slot vacant, re-check)
 - [x] Working prototype (stage 2) with measured runtime and cost, plus estimated cost to 1,000
 - [x] Email + follow-up + personalisation for one account
 - [x] One-page memo
 - [ ] Publish as a view-only link (Notion or Google Doc + Sheet), test in incognito, submit via the form
-- **Actual time spent:** ~3.5 h on 2026-12-09 (13:15–17:20 -03, interleaved with other work), AI-assisted with Claude Code; segment, rules and priorities decided and reviewed by me.
+- **Actual time spent:** \~3.5 h on 2026-12-09 (13:15–17:20 -03, interleaved with other work), AI-assisted with Claude Code; segment, rules and priorities decided and reviewed by me.
